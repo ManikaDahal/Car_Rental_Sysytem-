@@ -1,0 +1,48 @@
+{
+  "project_info": {
+    "project_number": "350512481272",
+    "project_id": "car-rental-system-f5dc8",
+    "storage_bucket": "car-rental-system-f5dc8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350512481272:android:db866cf6067677fafe8c0d",
+        "android_client_info": {
+          "package_name": "com.carrental.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCURVh_ote6CyOhA2bOPdls_C4nN8Rg2yM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:350512481272:android:a96fe71d426d4a56fe8c0d",
+        "android_client_info": {
+          "package_name": "com.example.car_rental_flutter"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCURVh_ote6CyOhA2bOPdls_C4nN8Rg2yM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
