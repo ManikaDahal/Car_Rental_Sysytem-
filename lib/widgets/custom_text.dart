@@ -1,3 +1,4 @@
+import 'package:car_rental_flutter/core/utils/color_utils.dart';
 import 'package:flutter/material.dart';
 
 class CustomText extends StatelessWidget {
@@ -26,7 +27,7 @@ class CustomText extends StatelessWidget {
       softWrap: true,
       textAlign: textAlign ?? TextAlign.center,
       style: TextStyle(
-          color: color ?? Colors.black,
+          color: color ?? blackColor,
           fontSize: isPageTitle?? false?20:isFormTitle ?? false ?28:fontSize ,
           fontWeight:(isPageTitle==true || isFormTitle ==true)?FontWeight.bold: fontWeight),
     );

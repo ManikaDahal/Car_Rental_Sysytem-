@@ -3,6 +3,7 @@
 import 'package:car_rental_flutter/carDetails.dart';
 import 'package:car_rental_flutter/core/utils/route_const.dart';
 import 'package:car_rental_flutter/enterotp.dart';
+import 'package:car_rental_flutter/forgot_password.dart';
 import 'package:car_rental_flutter/get_started.dart';
 import 'package:car_rental_flutter/homepage.dart';
 import 'package:car_rental_flutter/login.dart';
@@ -31,7 +32,7 @@ class RouteGenerator {
   static Route<dynamic> generateRoute(RouteSettings settings) {
     switch (settings.name) {
       case Routes.enterOtpRoute:
-        return MaterialPageRoute(builder: (_) => const  Enterotp());
+        return MaterialPageRoute(builder: (_) => const  EnterOtp());
       case Routes.getStartedRoute:
         return MaterialPageRoute(builder: (_) => const GetStarted());
       case Routes.buttomNavbarRoute:
@@ -45,11 +46,11 @@ class RouteGenerator {
         //   return MaterialPageRoute(builder: (_) =>  Verifyaccount());
         //  case Routes.verifyaccRoute:
         //   return MaterialPageRoute(builder: (_) => Newpassword());
-        //  case Routes.newPasswrdRoute:
-        // return MaterialPageRoute(builder: (_) =>  Forgotpassword());
+         case Routes.forgotPasswordRoute:
+         return MaterialPageRoute(builder: (_) =>  ForgotPassword());
           case Routes.homepageRoute:
           //  print("Navigating to Homepage...");
-        return MaterialPageRoute(builder: (_) =>  Home());
+       // return MaterialPageRoute(builder: (_) =>  Home());
          case Routes.cardetailsRoute:
       return MaterialPageRoute(builder: (_) => const Cardetails());
           

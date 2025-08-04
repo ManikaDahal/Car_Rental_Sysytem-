@@ -54,8 +54,12 @@ class _SignupState extends State<Signup> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              IconButton(onPressed: (){
-              }, icon:Icon(Icons.arrow_back)),
+              CircleAvatar(
+                backgroundColor: greyColor,
+                child: IconButton(onPressed: (){
+                  RouteGenerator.navigateToPage(context, Routes.getStartedRoute);
+                }, icon:Icon(Icons.close)),
+              ),
       
               SizedBox(height: 20),
               Center(
@@ -73,7 +77,7 @@ class _SignupState extends State<Signup> {
               ),
               CustomTextformfield(
                 controller: _nameController,
-                labelText: namePlaceStr,
+                hintText: namePlaceStr,
                 validator: (p0) {
                   if (p0 == null || p0.isEmpty) {
                     return validateNamestr;
@@ -88,7 +92,7 @@ class _SignupState extends State<Signup> {
               ),
               CustomTextformfield(
                 controller: _emailAddressController,
-                labelText: emailAddressPlaceStr,
+                hintText: emailAddressPlaceStr,
                 validator: (p0) {
                   if (p0 == null || p0.isEmpty) {
                     return validateEmailAddressStr;
@@ -106,7 +110,7 @@ class _SignupState extends State<Signup> {
               CustomTextformfield(
                 obscureText: visible ? false : true,
                 controller: _passwordController,
-                labelText: passwordPlaceStr,
+                hintText: passwordPlaceStr,
                 validator: (p0) {
                   if (p0 == null || p0.isEmpty) {
                     return validatePasswordStr;
@@ -115,6 +119,7 @@ class _SignupState extends State<Signup> {
                   return null;
                 },
                 suffixIcon: IconButton(
+                  color: primaryColor,
                     onPressed: () {
                       setState(() {
                         visible = !visible;
@@ -129,7 +134,6 @@ class _SignupState extends State<Signup> {
               SizedBox(height: 15),
               Row(
                 children: [
-                  Spacer(),
                   Checkbox(
                     value: isTermsAndConditionedAgreed,
                     onChanged: (bool? value) {

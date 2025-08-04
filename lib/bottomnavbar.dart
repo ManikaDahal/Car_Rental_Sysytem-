@@ -21,7 +21,7 @@ class _BottomNavbar1State extends State<BottomNavbar1> {
   List<BottomNavigationBarItem> bottomNavItemList = [
     const BottomNavigationBarItem(icon: Icon(Icons.home), label: ''),
     const BottomNavigationBarItem(
-      icon: Icon(Icons.car_rental_outlined),
+      icon: Icon(Icons.explore),
       label: '',
     ),
     const BottomNavigationBarItem(
@@ -33,7 +33,7 @@ class _BottomNavbar1State extends State<BottomNavbar1> {
 
   List<Widget> widgets = [
     const Home(),
-     AddcarForm(),
+     AddCarForm(),
     const Chatpage(),
     const Profilepage(),
   ];

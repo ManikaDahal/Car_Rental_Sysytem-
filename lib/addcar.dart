@@ -1,15 +1,256 @@
-import 'package:flutter/cupertino.dart';
 
-class AddcarForm extends StatefulWidget {
-  const AddcarForm({super.key});
+import 'package:car_rental_flutter/core/utils/display_snackbar.dart';
+import 'package:car_rental_flutter/core/utils/spin_kit.dart';
+import 'package:car_rental_flutter/core/utils/string_utils.dart';
+import 'package:car_rental_flutter/model/car.dart';
+import 'package:car_rental_flutter/widgets/custom_dropDown.dart';
+import 'package:car_rental_flutter/widgets/custom_elevatedButton.dart';
+import 'package:car_rental_flutter/widgets/custom_icons.dart';
+import 'package:car_rental_flutter/widgets/custom_text.dart';
+import 'package:car_rental_flutter/widgets/custom_textformfield.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:flutter/material.dart';
+
+class AddCarForm extends StatefulWidget {
+  Car? car;
+   AddCarForm({super.key,this.car});
 
   @override
-  State<AddcarForm> createState() => _AddcarFormState();
+  State<AddCarForm> createState() => _AddCarFormState();
 }
 
-class _AddcarFormState extends State<AddcarForm> {
+class _AddCarFormState extends State<AddCarForm> {
+  // Controllers for each field
+  final TextEditingController _carNameController = TextEditingController();
+  // final TextEditingController _carImageController = TextEditingController();
+  // final TextEditingController _carLogoController = TextEditingController();
+  final TextEditingController _carBrandController = TextEditingController();
+  final TextEditingController _carTypeController = TextEditingController();
+  final TextEditingController _passengerCapacityController =
+      TextEditingController();
+  final TextEditingController _fuelCapacityController = TextEditingController();
+  final TextEditingController _priceController = TextEditingController();
+  List<String> carType = [automaticTypeStr, manualTypeStr];
+  bool loader = false;
+  // Global key for form validation
+  final _formKey = GlobalKey<FormState>();
+
+  @override
+  void initState() {
+ if(widget.car!=null){
+  _carNameController.text=widget.car?.carName ?? "";
+  _carBrandController.text=widget.car?.carBrand ?? "";
+  _carTypeController.text=widget.car?.carType ?? "";
+  _passengerCapacityController.text=widget.car?.passengerCapacity ?? "";
+  _fuelCapacityController.text=widget.car?.fuelCapacity ?? "";
+  _priceController.text=widget.car?.rentPrice ?? "";
+ }
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
-    return const Placeholder();
+    return Scaffold(
+      body: SafeArea(
+          child: Stack(
+        children: [
+          ui(),
+          loader ? Loader.backdropFilter(context) : const SizedBox()
+        ],
+      )),
+    );
+  }
+
+  Widget ui() {
+    return Form(
+      key: _formKey,
+      child: SingleChildScrollView(
+        
+          child: Padding(
+            padding: const EdgeInsets.all(12.0),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    
+                    Expanded(
+                        child: CustomText(
+                      data: addCarDetailsStr,
+                      isPageTitle: true,
+                      textAlign: TextAlign.center,
+                    ))
+                  ],
+                ),
+            
+                // Car Name Field
+                CustomTextformfield(
+                  labelText: carNameLabelStr,
+                  hintText: carNameHintStr,
+                  controller: _carNameController,
+                  prefixIcon: CustomIcons(icon: Icons.car_repair),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return carNameValidateString;
+                    }
+                    return null;
+                  },
+                ),
+            
+                // Car Brand Field
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomTextformfield(
+                        labelText: carBrandLabelStr,
+                        hintText: carBrandHintStr,
+                        controller: _carBrandController,
+                        prefixIcon: CustomIcons(icon: Icons.business),
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return carBrandValidateString;
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                    SizedBox(
+                      width: 0.02,
+                    ),
+                    // Car Type Field
+                    Expanded(
+                      child: CustomDropdown(
+                       value: _carTypeController.text,
+                        dropDownItemList: carType,
+                        labelText: carTypeLabelStr,
+                        hintText: carTypeHintStr,
+                        controller: _carTypeController,
+                        prefixIcon: CustomIcons(
+                          icon: Icons.directions_car,
+                        ),
+                        onChanged: (value) {
+                          setState(() {
+                            _carTypeController.text = value!;
+                          });
+                        },
+                        validator: (value) {
+                          if (value == null || value.isEmpty) {
+                            return carTypeValidateString;
+                          }
+                          return null;
+                        },
+                      ),
+                    ),
+                  ],
+                ),
+            
+                // Total Passenger Capacity Field
+                CustomTextformfield(
+                  keyboardType: TextInputType.number,
+                  labelText: totalPassengerCapacityLabelStr,
+                  hintText: totalPassengerCapacityHintStr,
+                  controller: _passengerCapacityController,
+                  prefixIcon: CustomIcons(icon: Icons.group),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return totalPassengerCapacityValidateString;
+                    }
+                    return null;
+                  },
+                ),
+            
+                // Fuel Capacity Field
+                CustomTextformfield(
+                  keyboardType: TextInputType.number,
+                  labelText: fuelCapacityLabelStr,
+                  hintText: fuelCapacityHintStr,
+                  controller: _fuelCapacityController,
+                  prefixIcon: CustomIcons(icon: Icons.local_gas_station),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return fuelCapacityValidateString;
+                    }
+                    return null;
+                  },
+                ),
+            
+                // Rent Price Field
+                CustomTextformfield(
+                  keyboardType: TextInputType.number,
+                  labelText: priceLabelStr,
+                  hintText: priceHintStr,
+                  controller: _priceController,
+                  prefixIcon: CustomIcons(icon: Icons.attach_money),
+                  validator: (value) {
+                    if (value == null || value.isEmpty) {
+                      return priceValidateString;
+                    }
+                    return null;
+                  },
+                ),
+                SizedBox(
+                  height: 0.02,
+                ),
+                // Submit Button
+                CustomElevatedbutton(
+                  onPressed: ()  {
+                    if (_formKey.currentState!.validate()) {
+                      setState(() {
+                        loader=true;
+                      });
+                     
+                      Future.delayed(Duration(seconds: 2),()async{
+                        Car obj= Car(
+                          carName: _carNameController.text, 
+                          carBrand: _carBrandController.text, 
+                          carType: _carTypeController.text,
+                          passengerCapacity: _passengerCapacityController.text,
+                          fuelCapacity: _fuelCapacityController.text,
+                          rentPrice: _priceController.text
+                          );
+                      //   var carDetails = {
+                      //   "carName": _carNameController.text,
+                      //   "carBrand": _carBrandController.text,
+                      //   "carType": _carTypeController.text,
+                      //   "passengerCapacity": _passengerCapacityController.text,
+                      //   "fuelCapacity": _fuelCapacityController.text,
+                      //   "rentPrice": _priceController.text,
+                      // };
+                      // print(carDetails);
+                      try {
+                       FirebaseFirestore firebaseFirestore =
+                              FirebaseFirestore.instance;
+                          if (widget.car != null && widget.car?.id != null) {
+                            await firebaseFirestore
+                                .collection("cars")
+                                .doc(widget.car?.id!)
+                                .update(obj.toJson());
+                          } else {
+                            await firebaseFirestore
+                                .collection("cars")
+                                .add(obj.toJson());
+                          }
+                        setState(() {
+                          loader=false;
+                        });
+                      DisplaySnackbar.show(context, carDetailsAddedSuccessStr,isSuccess: true);
+            
+                      } catch (e) {
+                        // TODO
+                        setState(() {
+                          loader=false;
+                        });
+                        DisplaySnackbar.show(context,carDetailsAddedFailStr,isError: true);
+                      }
+                      });
+                    }
+                  },
+                  child: const Text(submitStr),
+                ),
+              ],
+            ),
+          ),
+        
+      ),
+    );
   }
 }

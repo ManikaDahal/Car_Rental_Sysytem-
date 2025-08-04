@@ -7,8 +7,8 @@ const String facebookLogoPath="assets/images/facebook_logo.png";
 const String profileLogoPath="assets/images/gir.jpg";
 // const String createAccountStr="Create Account";
 
-const String getStartedTitleStr="Lets get Started";
-const String getStartedSubTitleStr="Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem ipsum has been";
+const String getStartedTitleStr="Let's get Started";
+const String getStartedSubTitleStr="Rent a car easily from your phone or computer—quick booking and smooth ride every time!";
 const String registerStr="Register";
 const String createAccountStr="Create Account";
 const String alreadyHaveAccountStr="Already have an account? ";
@@ -42,7 +42,7 @@ const String notAgreedToTermsAndConditionsMessage="Please agree to terms and con
 
 const String welcomeBackStr="Welcome Back";
 const String rememberMeStr="Remember Me";
-const String forgetPasswordStr="Forget Password";
+const String forgetPasswordStr="Forgot Password";
 const String dontHaveAccountStr="Don't have an account?";
 
 const String signupSuccessfullyStr="Sign Up Successfully!!!";
@@ -51,13 +51,15 @@ const String failedStr="Failed !";
 const String credentialsDidnotMatchStr="Credentials didnot match";
 const String sendCodeStr="Send Code";
 const String verifyAccountStr="Verify Account";
-const String didntReceiveOtpStr="Didn't recieve otp? ";
-const String resendOtpStr="Re-send";
+const String didntReceiveOtpStr="Didn't recieve OTP? ";
+const String resendOtpStr="Re-send Code";
 const String validateOtpStr="PLease enter valid otp";
+const String verifyOtpStr="Verify";
 
 const String newPasswordStr="New Password";
 const String confirmPasswordStr="Confirm Password";
 const String resetPasswordStr="Reset Password";
+const String validateConfirmPasswordStr="Please re-enter password";
 const String passwordDidntMatchStr="Password didn't match";
 
 //home page strings

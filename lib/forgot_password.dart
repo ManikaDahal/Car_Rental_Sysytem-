@@ -1,5 +1,6 @@
 
 import 'package:car_rental_flutter/core/route_generator.dart';
+import 'package:car_rental_flutter/core/utils/color_utils.dart';
 import 'package:car_rental_flutter/core/utils/route_const.dart';
 import 'package:car_rental_flutter/core/utils/string_utils.dart';
 import 'package:car_rental_flutter/widgets/custom_elevatedButton.dart';
@@ -27,7 +28,14 @@ class _ForgotPasswordState extends State<ForgotPassword> {
             padding: const EdgeInsets.all(8.0),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
+              children: [CircleAvatar(
+                    backgroundColor: greyColor,
+                    child: IconButton(onPressed: (){
+                       RouteGenerator.navigateToPage(
+                                context, Routes.loginRoute);
+                    }, icon:Icon(Icons.arrow_back)),
+                  ),
+                  
                 
                 SizedBox(height: 20),
                 Center(
